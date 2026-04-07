@@ -1,12 +1,12 @@
 'use client';
 
-interface CategoryTabsProps {
-  categories: readonly string[];
-  activeCategory: string;
-  onCategoryChange: (category: string) => void;
+interface CategoryTabsProps<T extends string> {
+  categories: readonly T[];
+  activeCategory: T;
+  onCategoryChange: (category: T) => void;
 }
 
-const CategoryTabs = ({ categories, activeCategory, onCategoryChange }: CategoryTabsProps) => {
+function CategoryTabs<T extends string>({ categories, activeCategory, onCategoryChange }: CategoryTabsProps<T>) {
   return (
     <div className="flex flex-wrap gap-3 mb-16 border-b border-gold/5 pb-8 overflow-x-auto no-scrollbar scroll-smooth">
       {categories.map((category) => (
@@ -24,6 +24,6 @@ const CategoryTabs = ({ categories, activeCategory, onCategoryChange }: Category
       ))}
     </div>
   );
-};
+}
 
 export default CategoryTabs;
